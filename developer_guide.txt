@@ -1,0 +1,30 @@
+StockApp – 개발자 가이드 (Developer Guide)
+
+1.  개요 본 문서는 키움증권 OpenAPI+와 Python(PyQt5)을 기반으로 제작된
+    실시간 주가 조회 및 주문 프로그램(StockApp)의 개발 구조와 구현
+    방법을 설명하기 위한 개발자 지침서이다.
+
+기술 스택: - Python 3.9 32bit - PyQt5 - QAxContainer (ActiveX 연동) -
+Kiwoom OpenAPI+ - PyInstaller
+
+2.  전체 아키텍처 프로그램은 UI(Frontend), Backend(KiwoomBackend),
+    Signal Layer(KiwoomSignals)로 구성된다.
+
+3.  주요 모듈 구조
+
+-   KiwoomBackend: 로그인, TR 요청, 실시간 등록, 주문 처리, 체결 이벤트
+    처리
+-   KiwoomSignals: login/price/real/order/chejan 시그널 정의
+-   MainWindow(UI): 버튼 처리, 백엔드-UI 연결
+
+4.  데이터 흐름 로그인 → TR조회 → 실시간 등록 → 주문 → 체결 이벤트
+
+5.  개발 시 주의사항
+
+-   반드시 Python 32bit 사용
+-   HTS + OpenAPI 설치 필요
+-   장 종료 후 실시간 중단 가능
+-   모의투자 비밀번호는 0000 또는 1234
+
+6.  배포 방법 PyInstaller: pyinstaller –noconsole –onedir –name StockApp
+    main.py
